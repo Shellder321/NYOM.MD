@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f5f4">
+  <meta name="description" content="NYOM MD — bot de moderação, tickets, logs e jogos para servidores Discord. Abra o painel oficial.">
+  <title>NYOM MD — Proteção inteligente para comunidades</title>
+  <meta property="og:title" content="NYOM MD — Proteção inteligente para comunidades">
+  <meta property="og:description" content="Moderação, tickets, logs e jogos em um só painel. Entre com Discord e configure seu servidor.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23111214'/%3E%3Cpath d='M16 46V18h9l7 11 7-11h9v28h-9V32l-7 10-7-10v14z' fill='%23fff'/%3E%3C/svg%3E">
+  <style>
+    /* ajustes só desta vitrine estática */
+    .landing-shell { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    .landing-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 0; }
+    .landing-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
+    .landing-brand .brand-mark { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 11px; background: #111214; color: #fff; font-weight: 800; }
+    .landing-brand strong { display: block; font-size: 15px; letter-spacing: .02em; }
+    .landing-brand small { display: block; font-size: 9px; letter-spacing: .18em; color: #8a8a8a; }
+    .landing-nav { display: flex; align-items: center; gap: 18px; font-size: 12px; }
+    .landing-nav a { color: #5a5a5a; text-decoration: none; }
+    .landing-nav a:hover { color: #111; }
+    .landing-hero-wrap { position: relative; margin-top: 6px; }
+    .landing-hero { position: relative; overflow: hidden; }
+    .landing-hero h2 { max-width: 620px; }
+    .landing-hero p { max-width: 520px; }
+    .landing-hero .eyebrow { color: #b9bac0; }
+    .landing-hero h2 { color: #fff; }
+    .landing-hero p { color: rgba(255,255,255,.74); }
+    .landing-hero .community-button { color: #f2f0ff; border-color: #39354e; background: linear-gradient(135deg, rgba(125,106,255,.19), rgba(80,72,150,.08)); }
+    .landing-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .landing-actions .landing-login, .landing-actions .community-button { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
+    .landing-features { margin-top: 22px; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    .landing-steps { margin-top: 26px; }
+    .landing-footer { border-top: 1px solid #e7e7e5; margin-top: 34px; padding: 20px 0 28px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; font-size: 11px; color: #6b6b6b; }
+    .landing-footer a { color: #6b6b6b; }
+    .panel-note { font-size: 11px; color: #8a8a8a; margin-top: 10px; }
+    .invite-badge { font-size: 10px; letter-spacing: .12em; }
+    @media (max-width: 720px) {
+      .landing-features { grid-template-columns: 1fr !important; }
+      .landing-nav { gap: 12px; font-size: 11px; }
+      .landing-nav a:not(.landing-login) { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="landing-shell">
+    <header class="landing-top">
+      <a class="landing-brand" href="./">
+        <span class="brand-mark">N</span>
+        <span><strong>NYOM<span class="brand-md"> MD</span></strong><small>CONTROL CENTER</small></span>
+      </a>
+      <nav class="landing-nav">
+        <a href="#recursos">Recursos</a>
+        <a href="./privacy.html">Privacidade</a>
+        <a href="./terms.html">Termos</a>
+        <a class="landing-login" id="nav-login" href="#painel">Entrar com Discord</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="landing-hero-wrap">
+        <section class="landing-hero welcome-band">
+          <div>
+            <span class="eyebrow">MODERAÇÃO · SUPORTE · COMUNIDADE</span>
+            <h2>Uma central feita para a sua comunidade<span class="period">.</span></h2>
+            <p>Proteção, tickets, registros e jogos em um só painel. O painel completo roda no servidor do NYOM e abre com sua conta Discord.</p>
+            <div class="landing-actions">
+              <a class="landing-login" id="hero-panel" href="#painel">Abrir o painel <span aria-hidden="true">↗</span></a>
+              <a class="community-button" id="hero-invite" href="#" rel="noopener">Convidar o NYOM <span aria-hidden="true">↗</span></a>
+            </div>
+            <p class="panel-note" id="panel-note" hidden></p>
+          </div>
+        </section>
+      </div>
+
+      <section class="module-grid landing-features" id="recursos">
+        <article class="module-card">
+          <span class="module-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3 20 6v5c0 5-3.4 8.3-8 10-4.6-1.7-8-5-8-10V6l8-3Z"/></svg></span>
+          <h4>Moderação integrada</h4>
+          <p>AutoMod, anti-flood, anti-raid e proteções configuráveis servidor por servidor.</p>
+        </article>
+        <article class="module-card">
+          <span class="module-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h16v5a2 2 0 0 0 0 4v5H4v-5a2 2 0 0 0 0-4V5Z"/></svg></span>
+          <h4>Atendimento organizado</h4>
+          <p>Painéis de ticket personalizáveis, com registro de cada atendimento.</p>
+        </article>
+        <article class="module-card">
+          <span class="module-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg></span>
+          <h4>Central de logs</h4>
+          <p>Mensagens, entradas, punições e tickets registrados em canais próprios.</p>
+        </article>
+        <article class="module-card">
+          <span class="module-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 8h10a4 4 0 0 1 3.8 2.8l1.1 3.5a2.2 2.2 0 0 1-3.5 2.4L16 15H8l-2.4 1.7a2.2 2.2 0 0 1-3.5-2.4l1.1-3.5A4 4 0 0 1 7 8Z"/></svg></span>
+          <h4>Jogos e engajamento</h4>
+          <p>Rankings, quizzes, forca, damas e sorteios direto no chat do servidor.</p>
+        </article>
+      </section>
+
+      <section class="module-grid landing-steps">
+        <article class="module-card">
+          <span class="eyebrow">PASSO 1</span>
+          <h4>Convide o NYOM</h4>
+          <p>Adicione o bot ao seu servidor com as permissões recomendadas.</p>
+        </article>
+        <article class="module-card">
+          <span class="eyebrow">PASSO 2</span>
+          <h4>Entre com Discord</h4>
+          <p>O login abre o painel no domínio oficial do bot e lista seus servidores.</p>
+        </article>
+        <article class="module-card">
+          <span class="eyebrow">PASSO 3</span>
+          <h4>Configure e pronto</h4>
+          <p>Ative AutoMod, tickets e logs em minutos, sem editar nada no código.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="landing-footer">
+      <span>NYOM MD <i>·</i> Proteção inteligente para comunidades</span>
+      <span><a href="./privacy.html">Privacidade</a> <i>·</i> <a href="./terms.html">Termos</a> <i>·</i> © Nyom by Shellder and Sementinha</span>
+    </footer>
+  </div>
+
+  <script src="./site-config.js"></script>
+  <script>
+    (function () {
+      var panel = String(window.NYOM_PANEL_URL || '').replace(/\/$/, '');
+      var clientId = window.NYOM_CLIENT_ID || '';
+      var community = window.NYOM_COMMUNITY_URL || 'https://discord.gg/68zNmn5wMF';
+      var invite = clientId
+        ? 'https://discord.com/oauth2/authorize?client_id=' + clientId + '&permissions=8&integration_type=0&scope=bot+applications.commands'
+        : community;
+      var panelLinks = ['hero-panel', 'nav-login'];
+      if (panel) {
+        panelLinks.forEach(function (id) { var el = document.getElementById(id); if (el) { el.href = panel + '/auth/discord'; el.target = '_blank'; el.rel = 'noopener'; } });
+        var note = document.getElementById('panel-note');
+        if (note) note.textContent = 'Painel oficial: ' + panel.replace(/^https?:\/\//, '');
+      } else {
+        var note = document.getElementById('panel-note');
+        if (note) note.hidden = true;
+      }
+      var inviteEl = document.getElementById('hero-invite');
+      if (inviteEl) inviteEl.href = invite;
+    })();
+  </script>
+</body>
+</html>
